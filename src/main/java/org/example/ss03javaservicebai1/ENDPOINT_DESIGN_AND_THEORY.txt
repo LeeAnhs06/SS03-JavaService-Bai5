@@ -1,0 +1,48 @@
+PUT là gì?
+
+PUT là phương thức dùng để cập nhật toàn bộ dữ liệu của một tài nguyên.
+Khi sử dụng PUT, client phải gửi đầy đủ tất cả thông tin của đối tượng cần cập nhật.
+
+Ví dụ:
+
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "year": 2008,
+  "available": true
+}
+
+Nếu thiếu một trường dữ liệu, trường đó có thể bị ghi đè hoặc mất giá trị cũ.
+
+PATCH là gì?
+
+PATCH là phương thức dùng để cập nhật một phần dữ liệu của tài nguyên.
+Client chỉ cần gửi những trường muốn thay đổi.
+
+Ví dụ:
+
+{
+  "available": false
+}
+
+Trong trường hợp này chỉ trường available được cập nhật, các trường khác vẫn giữ nguyên.
+
+Sự khác nhau giữa PUT và PATCH
+PUT	PATCH
+Cập nhật toàn bộ dữ liệu	Cập nhật một phần dữ liệu
+Gửi đầy đủ object	Chỉ gửi field cần sửa
+Có thể ghi đè dữ liệu cũ	Không ảnh hưởng field khác
+Thường dùng khi thay thế hoàn toàn	Thường dùng khi chỉnh sửa nhỏ
+Trong bài tập cập nhật sách nên dùng PUT hay PATCH? Vì sao?
+
+Trong bài tập này nên dùng PUT vì đề bài yêu cầu:
+
+“Cập nhật toàn bộ thông tin sách theo id”.
+
+PUT phù hợp hơn vì:
+
+Dùng để thay thế toàn bộ dữ liệu của sách.
+Đúng với nguyên tắc RESTful API.
+Đảm bảo client gửi đầy đủ thông tin khi cập nhật.
+
+Nếu chỉ muốn sửa một vài trường như title hoặc available thì khi đó nên dùng PATCH.
